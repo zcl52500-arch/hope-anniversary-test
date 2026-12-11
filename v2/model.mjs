@@ -4,6 +4,25 @@ export const collections = {
 }
 export const refs = Object.keys(collections)
 export const types = {story:'人物故事', practice:'实践记录', event:'历史事件', opinion:'观点文章', archive:'档案资料'}
+export const themes = [
+  {id:'why', title:'我们为什么出发', categories:['why']},
+  {id:'action', title:'我们如何一起行动', categories:['explorations']},
+  {id:'people-future', title:'一起走过的人与未来', categories:['stories','teachers','partners','after-ten-years']}
+]
+const knownThemes = new Set(themes.map(theme=>theme.id))
+
+export function validThemeIds(ids) {
+  return Array.isArray(ids) && [...ids].every(id=>knownThemes.has(id)) && new Set(ids).size===ids.length
+}
+
+export function themeIdsFor(record) {
+  if (!Object.hasOwn(record,'themeIds')) {
+    return themes.filter(theme=>theme.categories.includes(record.category)).map(theme=>theme.id)
+  }
+  if (!Array.isArray(record.themeIds)) return []
+  return [...new Set(record.themeIds.filter(id=>knownThemes.has(id)))]
+}
+
 export const archiveTypes = ['图片','视频','音频','文献','作品','媒体报道','历史文件']
 export const isPublic = record => record.rights === 'confirmed' && record.status === 'published'
 export const filePattern = /^v2\/media\/[a-z0-9-]+\.(?:jpg|jpeg|png|webp|gif|pdf)$/i

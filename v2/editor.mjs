@@ -1,4 +1,4 @@
-import {archiveTypes, collections, filePattern, publicData, refs, safeUrl, types} from './model.mjs'
+import {archiveTypes, collections, filePattern, publicData, refs, safeUrl, themeIdsFor, themes, types, validThemeIds} from './model.mjs'
 import {clearSnapshot, readDraft, readLegacyDraft, readSnapshot, saveDraft, saveSnapshot} from './drafts.mjs'
 import {assertCurrent, preparePublication, publishedDraft} from './publication.mjs'
 import {publish} from './github.mjs'
@@ -314,6 +314,31 @@ const primaryFields = {
   archive:['summary','documents','media','source']
 }
 
+function themeEditor(form,record) {
+  const fieldset = element('fieldset')
+  fieldset.append(element('legend','主题展区归属'))
+  const explicit = Object.assign(element('input'),{type:'checkbox',checked:Object.hasOwn(record,'themeIds')})
+  const mode = element('label')
+  mode.append(explicit,document.createTextNode(' 手动选择展区'))
+  const choices = element('div')
+  const selected = themeIdsFor(record)
+  const inputs = themes.map(({id,title})=>{
+    const input = Object.assign(element('input'),{type:'checkbox',value:id,checked:selected.includes(id)})
+    const label = element('label')
+    label.append(input,document.createTextNode(' '+title))
+    const row = element('div')
+    row.append(label)
+    choices.append(row)
+    return input
+  })
+  const sync = () => {choices.hidden = !explicit.checked}
+  explicit.addEventListener('change',sync)
+  sync()
+  fieldset.append(mode,element('p','关闭时按主栏目归属。开启后可多选，全部留空表示不进入任何主题展区。'),choices)
+  form.append(fieldset)
+  return () => explicit.checked ? inputs.filter(input=>input.checked).map(input=>input.value) : undefined
+}
+
 function renderForm() {
   const current = state.db[key].find(i=>i.id===active)
   const record = current || {rights:'pending',status:'draft'}
@@ -393,6 +418,7 @@ function renderForm() {
     typeInput.addEventListener('change',arrangeFields)
     arrangeFields()
   }
+  const readThemes = key==='content'?themeEditor(form,record):null
   const mediaDraft = {media:structuredClone(state.db.media),files:{...state.files}}
   const photoEditor = key==='content'?groupsEditor(form,record,mediaDraft):null
   const groups = photoEditor?.groups
@@ -430,6 +456,11 @@ function renderForm() {
         const value = values.get(name).trim()
         if (refs.includes(name)) next[name] = values.getAll(name)
         else if (value) next[name] = name==='year'?Number(value):value
+      }
+      const membership = readThemes?.()
+      if (membership!==undefined) {
+        if (!validThemeIds(membership)) throw Error('主题展区归属包含无效或重复的 ID。')
+        next.themeIds = membership
       }
       if (next.url && !safeUrl(next.url,root)) throw Error('资料地址须为 HTTPS，或由上传功能生成。')
       if (groups) {

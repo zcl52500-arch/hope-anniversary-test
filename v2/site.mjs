@@ -1,5 +1,5 @@
 import {previewChannel,versionText} from './deployment.mjs'
-import { archiveTypes, collections, linked, publicData, refs, safeUrl, types } from './model.mjs'
+import { archiveTypes, collections, linked, publicData, refs, safeUrl, themeIdsFor, themes, types } from './model.mjs'
 
 const root = new URL('../', import.meta.url)
 const main = document.querySelector('main')
@@ -11,11 +11,11 @@ const localPreview = page === 'detail' && params.get('preview') === 'local'
 const publicPreview = page === 'detail' && params.get('preview') === 'public'
 const previewFiles = {}
 const asset = path => previewFiles[path] || safeUrl(path,root)
-const themes = [
-  {title:'我们为什么出发', desc:'从不同的职校生出发，理解他们的处境，以及我们为何选择一起工作。', cats:['why'], topics:['理念与问题意识']},
-  {title:'我们如何一起行动', desc:'在学校与社区里，一起尝试、表达与创造。', cats:['explorations'], topics:['教育实践','戏剧与表达','学生发展','教师支持','社区与公共行动']},
-  {title:'一起走过的人与未来', desc:'听学生、老师和伙伴讲述自己的经历，也把问题带向未来。', cats:['stories','teachers','partners','after-ten-years'],topics:[]}
-]
+const themeCopy = {
+  why:{desc:'从不同的职校生出发，理解他们的处境，以及我们为何选择一起工作。',topics:['理念与问题意识']},
+  action:{desc:'在学校与社区里，一起尝试、表达与创造。',topics:['教育实践','戏剧与表达','学生发展','教师支持','社区与公共行动']},
+  'people-future':{desc:'听学生、老师和伙伴讲述自己的经历，也把问题带向未来。',topics:[]}
+}
 
 function el(tag, cls='', value) {
   const node = document.createElement(tag)
@@ -192,26 +192,32 @@ function themeCards(full=false) {
   themes.forEach((theme,i) => {
     const article = el('article',full?'theme-chapter theme-'+i:'theme-card theme-'+i)
     article.id = 'theme-'+i
+    const {desc,topics} = themeCopy[theme.id]
+    const seen = new Set()
+    const representatives = byFirstPublication(data.content.filter(record=>themeIdsFor(record).includes(theme.id)))
+      .filter(record=>{
+        if (seen.has(record.id)) return false
+        seen.add(record.id)
+        return true
+      })
     const heading = el('div','theme-heading')
     const letter = el('span','theme-letter','ABC'[i])
     letter.setAttribute('aria-hidden','true')
-    heading.append(letter,el(full?'h2':'h3','',theme.title),el('p','',theme.desc))
+    heading.append(letter,el(full?'h2':'h3','',theme.title),el('p','',desc))
     article.append(heading)
     if (full) {
       const list = el('div','theme-links')
-      for (const id of theme.cats) {
+      for (const id of theme.categories) {
         const cat = data.categories.find(c => c.id === id)
         if (cat) list.append(link(cat.title+' ↗',categoryUrl(id)))
       }
-      for (const topic of theme.topics) {
-        list.append(link(topic+' ↗',categoryUrl(theme.cats[0])+'?'+new URLSearchParams({topic})))
+      for (const topic of topics) {
+        list.append(link(topic+' ↗',categoryUrl(theme.categories[0])+'?'+new URLSearchParams({topic})))
       }
       heading.append(list)
-      const representatives = byFirstPublication(data.content.filter(record=>theme.cats.includes(record.category))).slice(0,3)
-      if (representatives.length) article.append(recordRows(representatives,'exhibitions/#'+article.id))
+      if (representatives.length) article.append(recordRows(representatives.slice(0,3),'exhibitions/#'+article.id))
     } else {
-      const record = byFirstPublication(data.content.filter(item=>theme.cats.includes(item.category)))
-        .find(item=>!featured.has(item.id))
+      const record = representatives.find(item=>!featured.has(item.id))
       if (record) {
         featured.add(record.id)
         const teaser = link('',url(pathFor('content',record,'./#'+article.id)),'theme-teaser')
@@ -390,7 +396,8 @@ function categoryPage() {
   if (!cat) return intro('栏目不存在','','HOPE学堂')
   intro(cat.title,cat.desc,'内容栏目')
   const items = newest(data.content.filter(c=>c.category===category))
-  const themeTopics = themes.find(theme=>theme.cats.includes(category))?.topics || []
+  const categoryTheme = themes.find(theme=>theme.categories.includes(category))
+  const themeTopics = themeCopy[categoryTheme?.id]?.topics || []
   const topics = [...new Set([...cat.topics,...themeTopics,...items.map(i=>i.topic).filter(Boolean)])]
   const [field,input] = select('主题',topics.map(t=>[t,t]),params.get('topic') || '')
   const result = el('div')
