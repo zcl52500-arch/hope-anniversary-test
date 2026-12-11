@@ -1,0 +1,253 @@
+{
+  "version": 2,
+  "categories": [
+    {
+      "id": "why",
+      "title": "为什么是职校生",
+      "desc": "从职业学校出发，理解具体的青年、他们的处境，以及我们为何选择一起工作。",
+      "topics": []
+    },
+    {
+      "id": "explorations",
+      "title": "我们做过的探索",
+      "desc": "保存相遇中的行动、尝试与反思。每一篇都可以完整讲述一个过程。",
+      "topics": [
+        "学生心理健康",
+        "职涯探索",
+        "行动支持",
+        "教师支持",
+        "公众对话"
+      ]
+    },
+    {
+      "id": "stories",
+      "title": "一起走过·学生",
+      "desc": "听学生讲述自己的十年：学习、工作、生活，以及他们对这段经历的理解。",
+      "topics": []
+    },
+    {
+      "id": "teachers",
+      "title": "一起走过·老师",
+      "desc": "记录老师的十年，也听他们谈教育中的关系、变化与自己的成长。",
+      "topics": []
+    },
+    {
+      "id": "partners",
+      "title": "一起走过·伙伴",
+      "desc": "一起走过的人与组织，他们带来的经验，以及我们共同做过的事。",
+      "topics": []
+    },
+    {
+      "id": "after-ten-years",
+      "title": "前瞻思考：我们如何一起面对未来",
+      "desc": "十年之后，问题变了。面对变化中的教育、工作与生活，我们继续一起提问。",
+      "topics": [
+        "十年之后，问题变了",
+        "未来会发生什么"
+      ]
+    },
+    {
+      "id": "archive",
+      "title": "十年档案",
+      "desc": "暂时未能归入其他栏目的文章、照片、视频、作品和旧记录，都可以在这里留下。",
+      "topics": []
+    }
+  ],
+  "content": [
+    {
+      "id": "dfb1ae36-2b9d-4149-80a9-21f8ffa0230e",
+      "title": "戏剧社团",
+      "rights": "confirmed",
+      "status": "published",
+      "type": "practice",
+      "category": "explorations",
+      "topic": "戏剧与表达",
+      "summary": "最初我们在一所驻校的学校成立了一个以讨论青春期与性别教育相关的社团，随着我们越来越多使用剧场的工作方法，我们将社团的定位也改成了戏剧社，此后，我们越来越多用戏剧社做招募，并且以戏剧社为基础开展学生的支持工作。",
+      "body": "2016年5月份，我们在驻校服务的学校面向学生做了解：同学们感兴趣什么样的话题？经过简单的了解，我们发现，大部分的内容都跟青春期性与性别相关的范畴里。于是，我们开始筹备在9月份招募以此为内容的社团。同时，6月份我们在学校开展了一次以青春期-性别教育为主题的活动，包括有奖竞猜等活动，同学们参与度很高。\n\n2017年上半年，我们邀请了一位剧场工作者，来开展社团课，一个学期的社团课，让我们对剧场如何在学生中开展工作有了很切近的感受，所以在接下来的一个学期，社团的名称变成了带有戏剧社的样子。",
+      "date": "2026-10-03",
+      "year": 2016,
+      "projects": [
+        "drama"
+      ],
+      "events": [
+        "school-2016",
+        "theatre-2017"
+      ],
+      "source": "原站已公开文章《戏剧社团》"
+    },
+    {
+      "id": "hope-media-index",
+      "title": "HOPE学堂相关报道与对话",
+      "rights": "confirmed",
+      "status": "published",
+      "type": "archive",
+      "category": "archive",
+      "summary": "十份文字访谈、报道、视频与播客，从工作方法、学生叙述和公众对话三个方向认识HOPE学堂。",
+      "body": "这份索引汇集与HOPE学堂相关的访谈、报道和对话。点击标题可前往原文、视频或播客。\n\n以下按原资料索引的三个方向编排；日期为本站整理日期。",
+      "date": "2026-10-09",
+      "documents": [
+        "public-source-1",
+        "public-source-2",
+        "public-source-3",
+        "public-source-4",
+        "public-source-5",
+        "public-source-6",
+        "public-source-7",
+        "public-source-8",
+        "public-source-9",
+        "public-source-10"
+      ],
+      "source": "原站已公开资料索引"
+    }
+  ],
+  "people": [],
+  "projects": [
+    {
+      "id": "drama",
+      "title": "戏剧社团",
+      "rights": "confirmed",
+      "status": "published",
+      "topic": "戏剧与表达",
+      "summary": "原站记录了从青春期与性别教育社团到戏剧社的实践过程。",
+      "source": "原站《戏剧社团》",
+      "content": [
+        "dfb1ae36-2b9d-4149-80a9-21f8ffa0230e"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "school-2016",
+      "title": "从相遇开始",
+      "rights": "confirmed",
+      "status": "published",
+      "year": 2016,
+      "summary": "走进学校，听同学们关心什么，筹备社团。",
+      "source": "原站《戏剧社团》第一节",
+      "content": [
+        "dfb1ae36-2b9d-4149-80a9-21f8ffa0230e"
+      ],
+      "projects": [
+        "drama"
+      ]
+    },
+    {
+      "id": "theatre-2017",
+      "title": "把剧场带进社团",
+      "rights": "confirmed",
+      "status": "published",
+      "year": 2017,
+      "summary": "邀请剧场工作者开展社团课，尝试新的工作方式。",
+      "source": "原站《戏剧社团》第二节",
+      "content": [
+        "dfb1ae36-2b9d-4149-80a9-21f8ffa0230e"
+      ],
+      "projects": [
+        "drama"
+      ]
+    }
+  ],
+  "media": [],
+  "documents": [
+    {
+      "id": "public-source-1",
+      "title": "梁自存：我不觉得职校生实现阶层跃迁才是成功，而是学到真本领、获得应有的待遇和尊重",
+      "rights": "confirmed",
+      "status": "published",
+      "type": "音频",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6555bb429f440f544351f3b5",
+      "topic": "深度了解梁自存与HOPE学堂工作",
+      "source": "原站「HOPE学堂相关报道与对话」公开索引"
+    },
+    {
+      "id": "public-source-2",
+      "title": "梁自存：我不觉得职校生实现阶层跃迁才是成功，而是学到真本领、获得应有的待遇和尊重",
+      "rights": "confirmed",
+      "status": "published",
+      "type": "视频",
+      "url": "https://www.iqiyi.com/v_1vutzmbqoos.html",
+      "topic": "深度了解梁自存与HOPE学堂工作",
+      "source": "原站「HOPE学堂相关报道与对话」公开索引"
+    },
+    {
+      "id": "public-source-3",
+      "title": "中职生的样子，需要穿过标签去看见和改变",
+      "rights": "confirmed",
+      "status": "published",
+      "type": "媒体报道",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU4MTk5OTA4Nw==&mid=2247571826&idx=1&sn=78e82ddbb753cd5f21690a1eeca8d21e&chksm=fdbc99f2cacb10e49b525bf5cbf6eb2fb4571b5b15bd83c65355590cfc149e818b46753bbcff&scene=21#wechat_redirect",
+      "topic": "深度了解梁自存与HOPE学堂工作",
+      "source": "原站「HOPE学堂相关报道与对话」公开索引"
+    },
+    {
+      "id": "public-source-4",
+      "title": "中职生为何不自信？因为承接了义务教育阶段的伤痕",
+      "rights": "confirmed",
+      "status": "published",
+      "type": "媒体报道",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzAxMzMzODcyNQ==&mid=2652487232&idx=1&sn=f339dd114a8160c48d6e61fb872b5a47&chksm=80490f4ab73e865c0b5495b5917453e3f4f0ba96d6a8bf17cb065343a34a2c12e50b330bd7c5&scene=21#wechat_redirect",
+      "topic": "深度了解梁自存与HOPE学堂工作",
+      "source": "原站「HOPE学堂相关报道与对话」公开索引"
+    },
+    {
+      "id": "public-source-5",
+      "title": "走进职校的戏剧社，和难被“治愈”的职校生",
+      "rights": "confirmed",
+      "status": "published",
+      "type": "媒体报道",
+      "url": "https://www.sohu.com/a/501004625_214420",
+      "topic": "深度了解梁自存与HOPE学堂工作",
+      "source": "原站「HOPE学堂相关报道与对话」公开索引"
+    },
+    {
+      "id": "public-source-6",
+      "title": "打工谈 vol.22｜读职校是混日子吗？",
+      "rights": "confirmed",
+      "status": "published",
+      "type": "音频",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI1ODIwMDUyNw==&mid=2247484156&idx=1&sn=68a12099150c7cd0f9a1eebf5b9ef853&scene=21&poc_token=HM3nyGmjp5kxNhqhA170fdPpOevCbPnoghcW09oY",
+      "topic": "听见学生的叙述与成长",
+      "source": "原站「HOPE学堂相关报道与对话」公开索引"
+    },
+    {
+      "id": "public-source-7",
+      "title": "40%：“毫不重要”的中职世界",
+      "rights": "confirmed",
+      "status": "published",
+      "type": "媒体报道",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkzMTI3MTUyMw==&mid=2247485595&idx=1&sn=463d4dd2c17bf1f517f3cc63695785d4&chksm=c26cce97f51b4781fe644a8442e82c2743f94065abb14ce47cf90b975aa422b5be76f4510b95&scene=21#wechat_redirect",
+      "topic": "听见学生的叙述与成长",
+      "source": "原站「HOPE学堂相关报道与对话」公开索引"
+    },
+    {
+      "id": "public-source-8",
+      "title": "中国剧场观察实录：职校学生的《影子》",
+      "rights": "confirmed",
+      "status": "published",
+      "type": "媒体报道",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU1NTY3MTg1Ng==&mid=2247497203&idx=2&sn=4ee6cb1deefd0ee886b34d0c175d6799&scene=21&poc_token=HEDVyGmj-AXgr7CjoWlOPNFuluzEoC0q0ptUBHB4",
+      "topic": "公众对话中的职校生",
+      "source": "原站「HOPE学堂相关报道与对话」公开索引"
+    },
+    {
+      "id": "public-source-9",
+      "title": "在学生的内心之中埋下一颗种子",
+      "rights": "confirmed",
+      "status": "published",
+      "type": "媒体报道",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU1NTY3MTg1Ng==&mid=2247497155&idx=2&sn=5dc7f7dd1c098e43c1d0ed5ca4470502&chksm=fbd27d9ccca5f48ad24403b912d5d4613747581b0c7eddca22a86552d318f03c3173fd6caa0e&scene=21#wechat_redirect",
+      "topic": "公众对话中的职校生",
+      "source": "原站「HOPE学堂相关报道与对话」公开索引"
+    },
+    {
+      "id": "public-source-10",
+      "title": "一场撕掉“职校生”标签的表演",
+      "rights": "confirmed",
+      "status": "published",
+      "type": "媒体报道",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI2ODExNzg5OQ==&mid=2653658688&idx=1&sn=f599e53c64de4f5f15704149e213c597&scene=21&poc_token=HEfVyGmjslmHKsmBRsk4JzLaxTR0jde2bZY4OYdX",
+      "topic": "公众对话中的职校生",
+      "source": "原站「HOPE学堂相关报道与对话」公开索引"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>档案管理｜HOPE学堂十周年数字展</title>
+<link rel="stylesheet" href="../v2/site.css">
+<link rel="stylesheet" href="../v2/editor.css">
+<script type="module" src="../v2/editor.mjs"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../"><img class="logo" src="../images/HOPE学堂logo.png" alt="HOPE学堂">十周年数字展</a><a href="../">返回展览 ↗</a></header>
+<main>
+<header class="page-intro"><p class="eyebrow">HOPE学堂</p><h1>档案管理</h1><p class="lead">草稿和待核验文件保存在当前浏览器。确认授权并标记为「已发布」后，可提交至 GitHub。</p></header>
+<p id="feedback" role="status"></p>
+<div id="editor">正在读取资料……</div>
+<section class="section" id="draft-backups" hidden>
+<h2>本机草稿备份</h2>
+<p>本站草稿单独保存。旧版草稿可手动导出，再选择是否恢复。请勿在测试站导入真实待核验资料。</p>
+<div class="editor-actions">
+<button class="button" id="export-draft" type="button">导出本站草稿</button>
+<button class="button" id="export-legacy-draft" type="button">导出旧版草稿</button>
+<label class="field">选择草稿备份文件<input id="restore-draft" type="file" accept=".json,application/json"></label>
+</div>
+</section>
+<section class="section" id="publishing" hidden>
+<h2>发布到 GitHub</h2>
+<p>先生成公开版预览，核对内容、关联和文件后再提交。</p>
+<button id="prepare-preview" class="button" type="button">生成公开版预览</button>
+<div id="publication-preview" aria-live="polite"></div>
+<form id="publish-form" class="publish-form">
+<label class="field">仓库<input name="repo" readonly></label>
+<label class="field">分支<input name="branch" readonly></label>
+<label class="field">访问令牌<input name="token" type="password" autocomplete="off" required></label>
+<p>令牌仅用于本次请求。请使用对目标仓库具有 Contents 写入权限的令牌。</p>
+<button class="button primary" type="submit" disabled>提交已核验的公开资料</button>
+</form>
+</section>
+</main>
+<footer class="site-footer"><small id="admin-version" class="site-version"></small></footer>
+</body>
+</html>

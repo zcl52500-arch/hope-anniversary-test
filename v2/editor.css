@@ -1,0 +1,15 @@
+.editor-grid{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,3fr);gap:1.3rem}.editor-pane,.editor-list,.publish-form{background:#fbfaf5;border:1px solid var(--rule);padding:1.2rem;min-width:0}.editor-tabs,.editor-actions,.group-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}.editor-tabs .button[aria-pressed=true]{background:#006da9;color:white;border-color:#006da9}.editor-list .record-button{background:white;border:1px solid var(--rule);text-align:left;padding:.6rem;width:100%;margin:.3rem 0;overflow-wrap:anywhere}.editor-list .record-button[aria-current=true]{border-color:var(--blue);font-weight:700}.editor-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem .9rem}.wide{grid-column:1/-1}.editor-fields textarea{min-height:5rem}.editor-fields textarea[name=body]{min-height:12rem}.editor-fields select[multiple]{min-height:5rem}.editor-pane fieldset{border:1px solid var(--rule);min-width:0;margin:0 0 1rem}.editor-pane legend{font-weight:700}.editor-pane h2{margin-bottom:1rem}.editor-pane img{max-width:10rem;max-height:8rem;object-fit:contain}.sort-row{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin-bottom:.4rem}.sort-row span{flex:1;min-width:8rem}.sort-row .button{padding:.25rem .4rem}.publish-form{max-width:44rem}.publish-form p{margin-bottom:1rem}#feedback:empty{display:none}#feedback{position:sticky;top:0;background:#fff9d5;border:1px solid var(--rule);padding:.65rem;margin-bottom:1rem;z-index:1}.button:disabled{opacity:.5;cursor:default;box-shadow:none}
+@media(max-width:650px){.editor-grid,.editor-fields{grid-template-columns:1fr}.editor-pane,.editor-list{padding:.8rem}}
+
+.field-section{margin-bottom:1rem;border:1px solid var(--rule);padding:.75rem}
+.field-section summary,.photo-row summary{cursor:pointer;font-weight:700}
+.field-section .editor-fields{margin-top:.7rem}
+.photo-row{display:grid;gap:.55rem;padding:.75rem;margin-bottom:.75rem;border:1px solid var(--rule);background:white}
+.photo-row img{width:8rem;height:6rem;object-fit:cover}
+.photo-row .field,.photo-row .group-actions{margin-bottom:0}
+#draft-backups .editor-actions{align-items:end;gap:1rem;margin-top:.9rem}
+#draft-backups .field{margin-bottom:0}
+.replacement-dialog{width:min(36rem,calc(100% - 2rem));max-height:85vh;border:1px solid var(--rule);padding:1.4rem;color:var(--ink)}
+.replacement-dialog::backdrop{background:#172831a6}
+.replacement-dialog ul{max-height:40vh;overflow:auto;padding-left:1.5rem}
+.replacement-dialog .editor-actions{margin-bottom:0}
