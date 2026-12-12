@@ -317,10 +317,7 @@ const primaryFields = {
 function themeEditor(form,record) {
   const fieldset = element('fieldset')
   fieldset.append(element('legend','主题展区归属'))
-  const explicit = Object.assign(element('input'),{type:'checkbox',checked:Object.hasOwn(record,'themeIds')})
-  const mode = element('label')
-  mode.append(explicit,document.createTextNode(' 手动选择展区'))
-  const choices = element('div')
+  fieldset.append(element('p','可多选。全部取消表示不进入任何主题展区，文章仍保留在主栏目中。'))
   const selected = themeIdsFor(record)
   const inputs = themes.map(({id,title})=>{
     const input = Object.assign(element('input'),{type:'checkbox',value:id,checked:selected.includes(id)})
@@ -328,15 +325,11 @@ function themeEditor(form,record) {
     label.append(input,document.createTextNode(' '+title))
     const row = element('div')
     row.append(label)
-    choices.append(row)
+    fieldset.append(row)
     return input
   })
-  const sync = () => {choices.hidden = !explicit.checked}
-  explicit.addEventListener('change',sync)
-  sync()
-  fieldset.append(mode,element('p','关闭时按主栏目归属。开启后可多选，全部留空表示不进入任何主题展区。'),choices)
   form.append(fieldset)
-  return () => explicit.checked ? inputs.filter(input=>input.checked).map(input=>input.value) : undefined
+  return () => inputs.filter(input=>input.checked).map(input=>input.value)
 }
 
 function renderForm() {
