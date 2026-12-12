@@ -1,4 +1,4 @@
-import {collections, filePattern, isPublic, publicData, refs, safeUrl} from './model.mjs'
+import {collections, filePattern, isPublic, publicData, refs, safeUrl, validThemeIds} from './model.mjs'
 
 const jsonPath = 'data/exhibition.json'
 const groupSizes = {single:1, double:2, text:1}
@@ -25,6 +25,9 @@ export async function preparePublication(state, loadExistingFile, day = new Date
     for (const record of db[key].filter(item=>item.status==='published')) {
       const label = collections[key]+'「'+record.title+'」'
       if (!isPublic(record)) issues.push(label+'：公开授权尚未确认。')
+      if (key==='content' && Object.hasOwn(record,'themeIds') && !validThemeIds(record.themeIds)) {
+        issues.push(label+'：主题展区归属包含无效或重复的 ID。')
+      }
       if (!record.source?.trim()) issues.push(label+'：请填写可公开的来源。')
       if (key==='media' || key==='documents') {
         if (!safeUrl(record.url,'https://preview.invalid/')) issues.push(label+'：缺少有效的文件或 HTTPS 地址。')
